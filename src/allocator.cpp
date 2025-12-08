@@ -34,7 +34,6 @@ Allocator::~Allocator() noexcept {
     for (const auto& block : allocated_blocks_) {
         upstream_resource_->deallocate(block.first, block.second, alignof(std::max_align_t));
     }
-
     allocated_blocks_.clear();
 }
 
