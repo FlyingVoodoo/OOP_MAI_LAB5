@@ -20,10 +20,7 @@ protected:
 
 private:
     std::vector<std::pair<void*, size_t>> allocated_blocks_;
-
-    std::vector<void*> free_blocks_;
-
-    size_t block_size_;
+    std::vector<std::pair<void*, size_t>> free_blocks_;
     std::pmr::memory_resource* upstream_resource_ = std::pmr::new_delete_resource();
 
 };
